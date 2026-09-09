@@ -21,7 +21,7 @@ A raw representation of an MQTT control packet, missing validation of the
 structure RawPacket where
   fh : FixedHeader
   vh : VarHeader fh
-  pl : Payload
+  pl : Payload fh vh
 
 def RawPacket.serialize (p : RawPacket) : List UInt8 :=
   p.fh.serialize ++ p.vh.serialize p.fh ++ p.pl.serialize

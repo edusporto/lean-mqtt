@@ -18,9 +18,10 @@ theorem PktFlags.roundtrip (k : PktKind) (f : PktFlags k) :
     rcases f with ⟨⟨dup, ⟨qos_val, h_qos⟩, retain⟩, h_raw⟩
     dsimp only [PktFlags.encode, PktFlags.decode?]
 
-    have h_dup : BitVec.extractLsb 3 3 (dup ++ qos_val ++ retain) = dup := by bv_decide
-    have h_q   : BitVec.extractLsb 2 1 (dup ++ qos_val ++ retain) = qos_val := by bv_decide
-    have h_ret : BitVec.extractLsb 0 0 (dup ++ qos_val ++ retain) = retain := by bv_decide
+    let flags := (dup ++ qos_val ++ retain)
+    have h_dup : BitVec.extractLsb 3 3 flags = dup := by bv_decide
+    have h_q   : BitVec.extractLsb 2 1 flags = qos_val := by bv_decide
+    have h_ret : BitVec.extractLsb 0 0 flags = retain := by bv_decide
 
     rw [h_dup, h_q, h_ret]
     rw [dif_pos h_qos]
