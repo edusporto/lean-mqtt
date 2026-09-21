@@ -6,7 +6,7 @@ packagesDir = "../.lake/packages"
 [[require]]
 scope = "leanprover"
 name = "doc-gen4"
-rev = "aceca4eeb5a79092eabefaa75fcb72b701d02205"
+rev = "a6521b2d0c93dcdf2d640089f95548df5dd8bf46"
 
 [[require]]
 name = "LeanMqtt"

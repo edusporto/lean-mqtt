@@ -24,8 +24,8 @@ theorem PktFlags.roundtrip (k : PktKind) (f : PktFlags k) :
     have h_ret : BitVec.extractLsb 0 0 flags = retain := by bv_decide
 
     rw [h_dup, h_q, h_ret]
-    rw [dif_pos h_qos]
-    rw [dif_pos h_raw]
+    rw [dite_eq_left h_qos]
+    rw [dite_eq_left h_raw]
 
   all_goals {
     rcases f with ⟨val, hval⟩
@@ -48,7 +48,7 @@ theorem PktFlags.reconstruct {k : PktKind} {b : BitVec 4} {f : PktFlags k} :
     split at h
     · split at h
       · cases h
-        unfold PktFlags.encode
+        dsimp only [PktFlags.encode]
         bv_decide
       · contradiction
     · contradiction

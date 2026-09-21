@@ -23,19 +23,19 @@ theorem VarInt.roundtrip (v : VarInt) {rest : List UInt8} :
     simp [h₁]
 
     have : ¬128 ≤ v' % 256 := by omega
-    simp [if_neg this]
+    simp [this]
 
     have : v' % 128 < limit := by
       rw [Nat.mod_eq_of_lt]
       · exact h_v_limit
       · apply h₁
-    simp [dif_pos this]
+    simp [this]
     exact h₁
   else
     simp [h₁]
 
     have : 128 ≤ (v' % 128 + 128) % 256 := by omega
-    simp [if_pos this]
+    simp [this]
 
     unfold VarInt.parser.loop
     unfold VarInt.serialize
@@ -46,21 +46,21 @@ theorem VarInt.roundtrip (v : VarInt) {rest : List UInt8} :
     if h₂ : v' / 128 < 128 then
       simp [h₂]
       have : ¬v' / 128 % 256 = 0 := by omega
-      simp [if_neg this]
+      simp [this]
 
       have : ¬128 ≤ v' / 128 % 256 := by omega
-      simp [if_neg this]
+      simp [this]
 
       have : v' / 128 % 128 * 128 + v' % 128 < 268435456 := by omega
-      simp [dif_pos this]
+      simp [this]
       omega
     else
       simp [h₂]
       have : ¬((v' / 128 % 128 + 128) % 256 = 0) := by omega
-      simp [if_neg this]
+      simp [this]
 
       have : 128 ≤ (v' / 128 % 128 + 128) % 256 := by omega
-      simp [if_pos this]
+      simp [this]
 
       unfold VarInt.parser.loop
       unfold VarInt.serialize
@@ -72,24 +72,24 @@ theorem VarInt.roundtrip (v : VarInt) {rest : List UInt8} :
         simp [h₃]
 
         have : ¬v' / 128 / 128 % 256 = 0 := by omega
-        simp [if_neg this]
+        simp [this]
 
         have : ¬128 ≤ v' / 128 / 128 % 256 := by omega
-        simp [if_neg this]
+        simp [this]
 
         have : v' / 128 / 128 % 128 * 16384
           + (v' / 128 % 128 * 128 + v' % 128) < 268435456 := by omega
-        simp [dif_pos this]
+        simp [this]
 
         omega
       else
         simp [h₃]
 
         have : ¬(v' / 128 / 128 % 128 + 128) % 256 = 0 := by omega
-        simp [if_neg this]
+        simp [this]
 
         have : 128 ≤ (v' / 128 / 128 % 128 + 128) % 256 := by omega
-        simp [if_pos this]
+        simp [this]
 
         unfold VarInt.parser.loop
         unfold VarInt.serialize
@@ -101,15 +101,15 @@ theorem VarInt.roundtrip (v : VarInt) {rest : List UInt8} :
           simp [h₄]
 
           have : ¬v' / 128 / 128 / 128 % 256 = 0 := by omega
-          simp [if_neg this]
+          simp [this]
 
           have : ¬128 ≤ v' / 128 / 128 / 128 % 256 := by omega
-          simp [if_neg this]
+          simp [this]
 
           have : v' / 128 / 128 / 128 % 128 * 2097152
             + (v' / 128 / 128 % 128 * 16384
             + (v' / 128 % 128 * 128 + v' % 128)) < 268435456 := by omega
-          simp [dif_pos this]
+          simp [this]
 
           omega
         else
@@ -147,7 +147,7 @@ theorem VarInt.reconstruct {v : VarInt} {input rest : List UInt8} :
         unfold VarInt.serialize
 
         have h1 : v' < 128 := by omega
-        simp [if_pos h1]
+        simp [h1]
 
         natify_uint8; simp at *
         omega
@@ -180,7 +180,7 @@ theorem VarInt.reconstruct {v : VarInt} {input rest : List UInt8} :
 
               have h1 : ¬v' < 128 := by omega
               have h2 : v' / 128 < 128 := by omega
-              simp [if_neg h1, if_pos h2]
+              simp [h1, h2]
 
               natify_uint8; simp at *
               omega
@@ -215,7 +215,7 @@ theorem VarInt.reconstruct {v : VarInt} {input rest : List UInt8} :
                     have h1 : ¬v' < 128 := by omega
                     have h2 : ¬v' / 128 < 128 := by omega
                     have h3 : v' / 128 / 128 < 128 := by omega
-                    simp [if_neg h1, if_neg h2, if_pos h3]
+                    simp [h1, h2, h3]
 
                     natify_uint8; simp at *
                     omega
@@ -252,7 +252,7 @@ theorem VarInt.reconstruct {v : VarInt} {input rest : List UInt8} :
                           have h2 : ¬v' / 128 < 128 := by omega
                           have h3 : ¬v' / 128 / 128 < 128 := by omega
                           have h4 : v' / 128 / 128 / 128 < 128 := by omega
-                          simp [if_neg h1, if_neg h2, if_neg h3, if_pos h4]
+                          simp [h1, h2, h3, h4]
 
                           natify_uint8; simp at *
                           omega

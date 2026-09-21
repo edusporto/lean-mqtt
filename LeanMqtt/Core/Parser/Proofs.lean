@@ -119,7 +119,7 @@ theorem Parser.bytes_imp_bytesWithProof {n : Nat} {l inp rest : List UInt8} :
   · contradiction
   · next h_len =>
     simp at h_simple
-    simp [dif_neg h_len]
+    simp [h_len]
     rcases h_simple with ⟨h_take, h_drop⟩
     exact ⟨h_take, h_len_parser, h_drop⟩
 

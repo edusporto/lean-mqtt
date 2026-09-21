@@ -14,7 +14,7 @@ theorem PredType.roundtrip {α : Type} [c : Codec α] [LawfulCodec α] {gen : α
     dsimp [bind, StateT.bind, Option.bind, StateT.run] at *
     rw [h_round]
     dsimp
-    rw [dif_pos property]
+    rw [dite_eq_left property]
     rfl
 
 theorem PredType.reconstruct {α : Type} [c : Codec α] [LawfulCodec α] (gen : α → List Condition)
